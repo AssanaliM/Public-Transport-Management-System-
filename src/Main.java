@@ -1,11 +1,15 @@
 public class Main {
-     static void main() {
+    public static void main(String[] args) {
         TransportService Park = new TransportService("Park 1", "Astana");
-        Commuter commuter = new Commuter("Daniyal", 3);
+        Commuter commuter = new Commuter("Daniyal", 4, 2);
         Bus first = new Bus(1, 36, 17);
-        Bus second = new Bus(2, 50, 24);
+        Bus second = new Bus(2, 50, 1);
         Bus third = new Bus(3, 24, 5);
 
+        if (commuter.getRoute() != first.getNumber() && commuter.getRoute() != second.getNumber() && commuter.getRoute() != third.getNumber()) {
+            System.out.println("There is no bus with route " + commuter.getRoute() + " for " + commuter.getName() + ", so he chose route " + commuter.getRes_route() + ".");
+            commuter.setRoute(commuter.getRes_route());
+        }
         if (commuter.getRoute() == first.getNumber()) {
             first.enter();
             System.out.println("Commuter "+ commuter.getName() + " entered bus with the first route.\n");
@@ -15,8 +19,6 @@ public class Main {
         } else if (commuter.getRoute() == third.getNumber()) {
             third.enter();
             System.out.println("Commuter "+ commuter.getName() + " entered bus with the third route.\n");
-        } else {
-            System.out.println("There is no bus for " + commuter.getName() + ".");
         }
 
         Park.info(first,second,third);
@@ -56,11 +58,13 @@ class Bus {
 
 class Commuter {
     private final String name;
-    private final int route;
+    private int route;
+    private final int res_route;
 
-    public Commuter(String name, int route) {
+    public Commuter(String name, int route, int res_route) {
         this.name = name;
         this.route = route;
+        this.res_route = res_route;
     }
 
     public int getRoute() {
@@ -69,6 +73,14 @@ class Commuter {
 
     public String getName() {
         return name;
+    }
+
+    public int getRes_route() {
+        return this.res_route;
+    }
+
+    public void setRoute(int route) {
+        this.route = route;
     }
 }
 
